@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Notes App</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#0f172a;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:450px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:#22c55e;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+.note-box{
+    margin-top:20px;
+    background:#334155;
+    padding:15px;
+    border-radius:12px;
+    min-height:120px;
+    text-align:left;
+    line-height:1.8;
+}
+
+.status{
+    margin-top:10px;
+    color:#4ade80;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Voice Notes App</h2>
+
+    <button onclick="startRecognition()">
+        🎤 Start Recording
+    </button>
+
+    <div class="status" id="status">
+        Waiting...
+    </div>
+
+    <div class="note-box" id="result">
+        Voice text shu yerda chiqadi...
+    </div>
+
+</div>
+
+<script>
+
+let recognition;
+
+if('webkitSpeechRecognition' in window){
+
+    recognition =
+    new webkitSpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.continuous = false;
+
+    recognition.onstart = () => {
+
+        document.getElementById("status").innerHTML =
+        "Listening... 🎧";
+    };
+
+    recognition.onresult = (event) => {
+
+        let text =
+        event.results[0][0].transcript;
+
+        document.getElementById("result").innerHTML =
+        text;
+
+        document.getElementById("status").innerHTML =
+        "Finished ✅";
+    };
+
+}else{
+
+    alert("Speech Recognition ishlamaydi");
+}
+
+function startRecognition(){
+
+    recognition.start();
+}
+
+</script>
+
+</body>
+</html>
